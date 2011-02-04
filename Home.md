@@ -1,1 +1,1 @@
-[Low traffic mailing list](http://groups.google.com/group/cactusUsers)
+**[Low traffic mailing list](http://groups.google.com/group/cactusUsers)**
