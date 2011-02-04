@@ -1,1 +1,1 @@
-Welcome to the cactus wiki!
+[Low traffic mailing list](http://groups.google.com/group/cactusUsers)
