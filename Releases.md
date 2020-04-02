@@ -53,7 +53,7 @@ To cut a new release:
     git checkout "${LATEST_TAG}"
     git submodule update --init --recursive
     #TODO: use `march=nehalem` for building to increase portability!
-    make -j $(nproc)
+    make -j $(nproc) static
     rm -rf binary-package
     mkdir binary-package
     cd binary-package
