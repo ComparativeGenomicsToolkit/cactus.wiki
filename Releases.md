@@ -76,6 +76,19 @@ To cut a new release:
     tar -czf "cactus-bin-${LATEST_TAG}.tar.gz" "cactus-bin-${LATEST_TAG}"
     rm -Rf "cactus-bin-${LATEST_TAG}"
     ```
+    Update the release notes with a description of how to install the binary package. (TODO: it would probably helpful to include a file with these instructions in the release.)
+    ```
+    tar -xzf "cactus-bin-${LATEST_TAG}.tar.gz"
+    cd "cactus-bin-${LATEST_TAG}"
+    virtualenv -p python3.6 venv
+    . venv/bin/activate
+    pip install -U setuptools pip
+    pip install -U toil==3.24.0 -f ./wheels
+    pip install -U . -f ./wheels
+    export PATH=$(pwd)/bin:$PATH
+    # test:
+    cactus ./js ./examples/evolverMammals.txt ./evolverMammals.hal --realTimeLogging
+    ```
 4. [ ] In the new release describe:
     1. [ ] Any breaking changes (e.g. a change in HAL format)
     2. [ ] Any new dependencies.
