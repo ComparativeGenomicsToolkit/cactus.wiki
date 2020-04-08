@@ -83,7 +83,7 @@ To cut a new release:
     virtualenv -p python3.6 venv
     . venv/bin/activate
     pip install -U setuptools pip
-    pip install -U toil==3.24.0 -f ./wheels
+    pip install -U -r ./toil-requirement.txt -f ./wheels
     pip install -U . -f ./wheels
     export PATH=$(pwd)/bin:$PATH
     # test:
