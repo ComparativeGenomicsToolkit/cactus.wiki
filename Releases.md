@@ -28,53 +28,11 @@ To cut a new release:
     5. [ ] Publish it (which tags the commit and hopefully kicks off the Docker build on Quay)
 2. [ ] Produce a buildable source tarball, containing code for `cactus` and all submodules, and upload it to the release.
     ```
-    mkdir source-tarball
-    cd source-tarball
-    git clone --recursive https://github.com/ComparativeGenomicsToolkit/cactus.git
-    cd cactus
-    git fetch --tags origin
-    LATEST_TAG="$(git describe --tags `git rev-list --tags --max-count=1`)"
-    git checkout "${LATEST_TAG}"
-    git submodule update --init --recursive
-    find submodules -name ".git" -exec rm -Rf "{}" \;
-    cd ..
-    mv cactus "cactus-${LATEST_TAG}"
-    tar -czf "cactus-${LATEST_TAG}.tar.gz" "cactus-${LATEST_TAG}"
-    rm -Rf "cactus-${LATEST_TAG}"
+   ./build-tools/makeSrcRelease
     ```         
 3. [ ] Build and upload a static Linux binary package (`/bin/` files and python wheels needed to `pip install` cactus) for the release
     ```
-    mkdir bin-tarball
-    cd bin-tarball
-    git clone --recursive https://github.com/ComparativeGenomicsToolkit/cactus.git
-    cd cactus
-    git fetch --tags origin
-    LATEST_TAG="$(git describe --tags `git rev-list --tags --max-count=1`)"
-    git checkout "${LATEST_TAG}"
-    git submodule update --init --recursive
-    #TODO: use `march=nehalem` for building to increase portability!
-    make -j $(nproc) static
-    rm -rf binary-package
-    mkdir binary-package
-    cd binary-package
-    virtualenv -p python3.6 venv
-    deactivate
-    . venv/bin/activate
-    mkdir wheels
-    cd wheels
-    pip3 install -U pip && pip3 wheel ../..
-    cd ..
-    deactivate
-    rm -rf venv
-    cp -r ../bin ../src ../examples .
-    cp ../*.md ../*.py ../*.txt .
-    # TODO: needed for `pip install`, would be nice to clean:
-    mkdir submodules; cp -r ../submodules/sonLib submodules/; cp -r ../.git .
-    strip -d bin/* 2> /dev/null
-    cd ..
-    mv binary-package "cactus-bin-${LATEST_TAG}"
-    tar -czf "cactus-bin-${LATEST_TAG}.tar.gz" "cactus-bin-${LATEST_TAG}"
-    rm -Rf "cactus-bin-${LATEST_TAG}"
+    ./build-tools/makeBinRelease
     ```
     Update the release notes with a description of how to install the binary package. (TODO: it would probably helpful to include a file with these instructions in the release.)
     ```
