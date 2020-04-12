@@ -41,6 +41,8 @@ To cut a new release:
     ```
 1. [ ] Verify that all links are working
 1. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
+1. [ ] Send announcement to [cactus-announce@googlegroups.com](mailto:cactus-announce@googlegroups.com),
+   pointing to release notes at `https://github.com/ComparativeGenomicsToolkit/cactus/releases/vX.Y.X/`.
 
 ### Release notes template
 ```
@@ -53,6 +55,8 @@ Cactus X.Y.Z is available in the following forms:
   Install instructions in [BIN-INSTALL.md](https://github.com/ComparativeGenomicsToolkit/cactus/blob/vX.Y.Z/BIN-INSTALL.md)
 - Source Tarball: [cactus-vX.Y.Z.tar.gz](https://github.com/ComparativeGenomicsToolkit/cactus/releases/download/vX.Y.Z/cactus-vX.Y.Z.tar.gz)
   Install instructions in [README.md](https://github.com/ComparativeGenomicsToolkit/cactus/blob/vX.Y.Z/README.md)
+
+Please subscribe to the [cactus-announce](https://groups.google.com/d/forum/cactus-announce) low-volume mailing list to receive notice of Cactus release.
 
 ## Release notes
  <copy ReleaseNotes.md for this release here>
