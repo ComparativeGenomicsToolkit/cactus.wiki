@@ -1,59 +1,64 @@
-The latest stable release of cactus can always be found at: [https://github.com/ComparativeGenomicsToolkit/cactus/releases](https://github.com/ComparativeGenomicsToolkit/cactus/releases).
+## Cactus release process
+
+The latest stable release of cactus is found at: [https://github.com/ComparativeGenomicsToolkit/cactus/releases](https://github.com/ComparativeGenomicsToolkit/cactus/releases).
+Docker images are available from [https://quay.io/repository/comparative-genomics-toolkit/cactus?tab=tags](https://quay.io/repository/comparative-genomics-toolkit/cactus?tab=tags](https://quay.io/repository/comparative-genomics-toolkit/cactus?tab=tags](https://quay.io/repository/comparative-genomics-toolkit/cactus?tab=tags), with the
+release tagged by release number.
 
 ### Versioning
 Cactus currently does not implement semantic versioning. We do try
 to minimize breaking changes but there are no guarantees in place.
 
 We do try to maintain a semantic-like naming scheme for releases (e.g.
-the major release after 1.7.0 is 1.8.0).
-
-### Docker
-Currently, every commit in a PR or master gets its own docker image on quay.io.  Each release will correspond to a commit, which will be noted in the release notes.  
-These live at [https://quay.io/repository/comparative-genomics-toolkit/cactus?tab=tags](https://quay.io/repository/comparative-genomics-toolkit/cactus?tab=tags).
-
-Todo: Tag Docker images with release number
+the major release after v1.7.0 is c1.8.0).
 
 ### Before a release
+1. Maintain `ReleaseNotes.md` in the tree as changes are made, in newest-first order
+   - Record any new features and important changes, include those in submodules.
+   - Make note of any breaking changes, include those in submodules.
+   - It may help to consult the log of commits since the last release.
 1. Check that all unit and integration tests (both Travis and GitLab) have been ran.
-2. Make note of any breaking changes (e.g. deprecated functions, new submodules, additional dependencies, etc)
-in the release issue.
 
 ### Release process
-To cut a new release:  
+To cut a new release:
+1. [ ] Ensure the section for this release in `ReleaseNotes.md` is current. It may help to consult the log of commits or pull requests since the last release.
+1. [ ] Edit `ReleaseNotes.md` and add release number and date.
 1. [ ] Create a new release [on Github](https://github.com/ComparativeGenomicsToolkit/cactus/releases/new)
-    1. [ ] Look up the next release [number](https://github.com/ComparativeGenomicsToolkit/cactus/releases) 
-    2. [ ] Tag it  **vX.Y.Z**
-    3. [ ] Title it **Cactus X.Y.Z**
-    4. [ ] Mark it as a prerelease
-    5. [ ] Publish it (which tags the commit and hopefully kicks off the Docker build on Quay)
-2. [ ] Produce a buildable source tarball, containing code for `cactus` and all submodules, and upload it to the release.
+    1. [ ] Look up the next release [number](https://github.com/ComparativeGenomicsToolkit/cactus/releases)
+    1. [ ] Tag it  **vX.Y.Z**
+    1. [ ] Title it **Cactus X.Y.Z**
+    1. [ ] Fill in release description:
+       1. Copy release description template below, edit to set release number.
+       1. Inserted the section from ReleaseNotes.md describing this release.
+    1. [ ] Mark it as a pre-release
+    1. [ ] Publish it (which tags the commit and hopefully kicks off the Docker build on Quay)
+1. [ ] Produce a buildable source tarball, containing code for `cactus` and all submodules, and upload it to the release.
     ```
    ./build-tools/makeSrcRelease
-    ```         
-3. [ ] Build and upload a static Linux binary package (`/bin/` files and python wheels needed to `pip install` cactus) for the release
+    ```
+1. [ ] Build and upload a static Linux binary package on a CentOS 7.5 system. This has the `/bin/` files and python wheels needed to `pip install` cactus for the release.
     ```
     ./build-tools/makeBinRelease
     ```
-    Update the release notes with a description of how to install the binary package. (TODO: it would probably helpful to include a file with these instructions in the release.)
-    ```
-    tar -xzf "cactus-bin-${LATEST_TAG}.tar.gz"
-    cd "cactus-bin-${LATEST_TAG}"
-    virtualenv -p python3.6 venv
-    . venv/bin/activate
-    pip install -U setuptools pip
-    pip install -U -r ./toil-requirement.txt -f ./wheels
-    pip install -U . -f ./wheels
-    export PATH=$(pwd)/bin:$PATH
-    # test:
-    cactus ./js ./examples/evolverMammals.txt ./evolverMammals.hal --realTimeLogging
-    ```
-4. [ ] In the new release describe:
-    1. [ ] Any breaking changes (e.g. a change in HAL format)
-    2. [ ] Any new dependencies.
-    3. [ ] Any updated or new submodules
-    It may help to consult the log of commits since the last release.
-8. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
+1. [ ] Verify that all links are working
+1. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
+
+### Release notes template
+```
+# Cactus Release X.Y.Z
+
+Cactus X.Y.Z is available in the following forms:
+- Docker Image: `quay.io/comparative-genomics-toolkit/cactus:vX.Y.Z`
+  Install instructions in [README.md](https://github.com/ComparativeGenomicsToolkit/cactus/blob/vX.Y.Z/README.md)
+- Pre-compile Linux Tarball: [cactus-bin-vX.Y.Z.tar.gz](https://github.com/ComparativeGenomicsToolkit/cactus/releases/download/vX.Y.X/cactus-bin-vX.Y.Z.tar.gz)
+  Install instructions in [BIN-INSTALL.md](https://github.com/ComparativeGenomicsToolkit/cactus/blob/vX.Y.Z/BIN-INSTALL.md)
+- Source Tarball: [cactus-vX.Y.Z.tar.gz](https://github.com/ComparativeGenomicsToolkit/cactus/releases/download/vX.Y.Z/cactus-vX.Y.Z.tar.gz)
+  Install instructions in [README.md](https://github.com/ComparativeGenomicsToolkit/cactus/blob/vX.Y.Z/README.md)
+
+## Release notes
+ <copy ReleaseNotes.md for this release here>
+```
+
 
 ### References
 * [Information on tag finding with Git](https://stackoverflow.com/a/22857288)
-* Most of this page shamelessly copied from [vg](https://github.com/vgteam/vg/wiki/Releases)
+* This process shamelessly copied from [vg](https://github.com/vgteam/vg/wiki/Releases)
