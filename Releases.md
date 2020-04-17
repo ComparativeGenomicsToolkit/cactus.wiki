@@ -33,11 +33,11 @@ To cut a new release:
     1. [ ] Publish it (which tags the commit and hopefully kicks off the Docker build on Quay)
 1. [ ] Produce a buildable source tarball, containing code for `cactus` and all submodules, and upload it to the release.
     ```
-   ./build-tools/makeSrcRelease
+   make makeSrcRelease
     ```
-1. [ ] Build and upload a static Linux binary package on a CentOS 7.5 system. This has the `/bin/` files and python wheels needed to `pip install` cactus for the release.
+1. [ ] Build and upload a static Linux binary package on a CentOS 7.5 system. This has the `/bin/` files and python source needed to `pip install` cactus for the release.
     ```
-    ./build-tools/makeBinRelease
+    make makeBinRelease
     ```
 1. [ ] Verify that all links are working
 1. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
