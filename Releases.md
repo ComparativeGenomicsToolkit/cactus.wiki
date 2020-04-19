@@ -41,7 +41,7 @@ To cut a new release:
     ```
     make binRelease
     ```
-1. [ ] Verify that the Docker image is at [quay.io](https://quay.io/repository/comparative-genomics-toolkit/cactus?tab=tags) with the sha1 returns by `git rev-parse vX.Y.Z`.
+1. [ ] Verify that the Docker image is at [quay.io](https://quay.io/repository/comparative-genomics-toolkit/cactus?tab=tags) with the SHA returned by `git rev-parse vX.Y.Z`.
 1. [ ] Tag Docker image:
    ```
    ./build-tools/quayTagRelease
