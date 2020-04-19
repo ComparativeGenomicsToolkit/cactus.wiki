@@ -1,15 +1,17 @@
 ## Cactus release process
 
-The latest stable release of cactus is found at: [https://github.com/ComparativeGenomicsToolkit/cactus/releases](https://github.com/ComparativeGenomicsToolkit/cactus/releases).
-Docker images are available from [https://quay.io/repository/comparative-genomics-toolkit/cactus?tab=tags](https://quay.io/repository/comparative-genomics-toolkit/cactus?tab=tags](https://quay.io/repository/comparative-genomics-toolkit/cactus?tab=tags](https://quay.io/repository/comparative-genomics-toolkit/cactus?tab=tags), with the
-release tagged by release number.
+The latest stable release of cactus is found at:
+- [https://github.com/ComparativeGenomicsToolkit/cactus/releases](https://github.com/ComparativeGenomicsToolkit/cactus/releases)
+
+Docker images are available from:
+-  [https://quay.io/repository/comparative-genomics-toolkit/cactus?tab=tags](https://quay.io/repository/comparative-genomics-toolkit/cactus?tab=tags)
 
 ### Versioning
 Cactus currently does not implement semantic versioning. We do try
 to minimize breaking changes but there are no guarantees in place.
 
 We do try to maintain a semantic-like naming scheme for releases (e.g.
-the major release after v1.7.0 is c1.8.0).
+the major release after 1.7.0 is 1.8.0).
 
 ### Before a release
 1. Maintain `ReleaseNotes.md` in the tree as changes are made, in newest-first order
