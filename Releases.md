@@ -41,6 +41,11 @@ To cut a new release:
     ```
     make binRelease
     ```
+1. [ ] Verify that the Docker image is at [quay.io](https://quay.io/repository/comparative-genomics-toolkit/cactus?tab=tags) with the sha1 returns by `git rev-parse vX.Y.Z`.
+1. [ ] Tag Docker image:
+   ```
+   ./build-tools/quayTagRelease
+   ```
 1. [ ] Verify that all links are working
 1. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
 1. [ ] Send announcement to [cactus-announce@googlegroups.com](mailto:cactus-announce@googlegroups.com),
