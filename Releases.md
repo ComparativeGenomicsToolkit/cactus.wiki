@@ -27,7 +27,7 @@ To cut a new release:
 1. [ ] Create a new release [on Github](https://github.com/ComparativeGenomicsToolkit/cactus/releases/new)
     1. [ ] Look up the next release [number](https://github.com/ComparativeGenomicsToolkit/cactus/releases)
     1. [ ] Tag it  **vX.Y.Z**
-    1. [ ] Title it **Cactus X.Y.Z**
+    1. [ ] Title it **Cactus X.Y.Z  2020-00-00**
     1. [ ] Fill in release description:
        1. Copy release description template below, edit to set release number.
        1. Inserted the section from ReleaseNotes.md describing this release.
@@ -48,8 +48,6 @@ To cut a new release:
 
 ### Release notes template
 ```
-# Cactus Release X.Y.Z  2020-00-00
-
 Cactus X.Y.Z is available in the following forms:
 - Docker Image: `quay.io/comparative-genomics-toolkit/cactus:vX.Y.Z`
   Install instructions in [README.md](https://github.com/ComparativeGenomicsToolkit/cactus/blob/vX.Y.Z/README.md)
