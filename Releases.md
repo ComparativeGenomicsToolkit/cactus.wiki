@@ -56,6 +56,8 @@ Cactus X.Y.Z is available in the following forms:
 - Source Tarball: [cactus-vX.Y.Z.tar.gz](https://github.com/ComparativeGenomicsToolkit/cactus/releases/download/vX.Y.Z/cactus-vX.Y.Z.tar.gz)
   Install instructions in [README.md](https://github.com/ComparativeGenomicsToolkit/cactus/blob/vX.Y.Z/README.md)
 
+**WARNING**: do not used the github automatically generate source files (`Source code (zip)` or `Source code (tar.gz)`), these are not correct.
+
 Please subscribe to the [cactus-announce](https://groups.google.com/d/forum/cactus-announce) low-volume mailing list to receive notice of Cactus release.
 
 ## Release notes
