@@ -46,7 +46,7 @@ To cut a new release:
 
 ### Release notes template
 ```
-# Cactus Release X.Y.Z
+# Cactus Release X.Y.Z  2020-00-00
 
 Cactus X.Y.Z is available in the following forms:
 - Docker Image: `quay.io/comparative-genomics-toolkit/cactus:vX.Y.Z`
