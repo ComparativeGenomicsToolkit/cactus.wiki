@@ -46,9 +46,10 @@ To cut a new release:
    ```
    ./build-tools/quayTagRelease
    ```
+   or tag on the [quay.io page](https://quay.io/repository/comparative-genomics-toolkit/cactus?tab=tags)
 1. [ ] Verify that all links are working
 1. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
-1. [ ] Send announcement to [cactus-announce@googlegroups.com](mailto:cactus-announce@googlegroups.com),
+1. [ ] Send an announcement to [cactus-announce@googlegroups.com](mailto:cactus-announce@googlegroups.com),
    pointing to release notes at `https://github.com/ComparativeGenomicsToolkit/cactus/releases/vX.Y.X/`.
 
 ### Release notes template
