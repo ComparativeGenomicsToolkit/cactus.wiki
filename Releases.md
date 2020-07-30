@@ -19,7 +19,7 @@ the major release after 1.7.0 is 1.8.0).
    - Record any new features and important changes, include those in submodules.
    - Make note of any breaking changes, include those in submodules.
    - It may help to consult the log of commits since the last release.
-1. Check that all unit and integration tests (both Travis and GitLab) have been ran.
+1. Check that all unit and integration tests (both Travis and GitLab) have been run.
 
 ### Release process
 To cut a new release:
@@ -38,7 +38,7 @@ To cut a new release:
     ```
    make srcRelease
     ```
-1. [ ] Build and upload a static Linux binary package on a CentOS 7.5 system. This has the `/bin/` files and python source needed to `pip install` cactus for the release.
+1. [ ] Build and upload a static Linux binary package on a CentOS 7.5 system. This has the `/bin/` files and python source needed to `pip install` cactus for the release. On Ubuntu, make sure to use an installed-from-source hdf5 (configured with `--enable-static --disable-shared`)
     ```
     make binRelease
     ```
