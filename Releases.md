@@ -51,7 +51,12 @@ To cut a new release:
 1. [ ] Make a GPU Docker image.  If desired, update the Segalign commit in `build-tools/Segalign.commit` to use a newer version
     ```
     ./build-tools/makeGpuDockerRelease
-    ````
+    ```
+    1. [ ] It's advisable to run a gpu test on Terra if possible, especially if updating Segalign.  This can be done with
+    ```
+    cactus-prepare examples/evolverMammals.txt --wdl --noLocalInputs --alignCores 2 --defaultMem 16 --gpu --gpuCount 8 > evolver.gpu.wdl
+    ```
+    Then making a workflow and uploading `config-prepared.xml` and `examples/evolverMammals.txt` as inputs.
 1. [ ] Verify that all links are working
 1. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
 1. [ ] Send an announcement to [cactus-announce@googlegroups.com](mailto:cactus-announce@googlegroups.com),
