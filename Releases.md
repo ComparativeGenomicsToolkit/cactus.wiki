@@ -48,10 +48,10 @@ To cut a new release:
    ./build-tools/quayTagRelease
    ```
    or tag on the [quay.io page](https://quay.io/repository/comparative-genomics-toolkit/cactus?tab=tags)
-1. [ ] Make a GPU Docker image
-   - Some instructions are here: https://github.com/ComparativeGenomicsToolkit/cactus/issues/268
-   - It is important to log the commit used for segalign somewhere in the release notes
-   - It should be tagged whatever the normal docker image is with `-gpu` at the end
+1. [ ] Make a GPU Docker image.  If desired, update the Segalign commit in `build-tools/Segalign.commit` to use a newer version
+    ```
+    ./build-tools/makeGpuDockerRelease
+    ````
 1. [ ] Verify that all links are working
 1. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
 1. [ ] Send an announcement to [cactus-announce@googlegroups.com](mailto:cactus-announce@googlegroups.com),
