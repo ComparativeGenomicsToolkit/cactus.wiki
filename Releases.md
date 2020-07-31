@@ -48,7 +48,7 @@ To cut a new release:
    ./build-tools/quayTagRelease
    ```
    or tag on the [quay.io page](https://quay.io/repository/comparative-genomics-toolkit/cactus?tab=tags)
-1. [ ] Make a GPU Docker image.  If desired, update the Segalign commit in `build-tools/Segalign.commit` to use a newer version.  Make sure build environment is clean (not using the static hdf5 seems important too).
+1. [ ] Make a GPU Docker image.  If desired, update the Segalign commit in `build-tools/Segalign.commit` to use a newer version. 
     ```
     ./build-tools/makeGpuDockerRelease
     ```
