@@ -76,7 +76,7 @@ Cactus X.Y.Z is available in the following forms:
 
 **WARNING**: do not use the github automatically generated source files (`Source code (zip)` or `Source code (tar.gz)`), these are not correct.
 
-The Docker images and binaries linked above are built for the [Intel Haswell architecture](https://en.wikipedia.org/wiki/Haswell_(microarchitecture)) and require a CPU that supports it (typically something from 2013 or later), except the "Pre-compiled Binaries For Older CPU Architectures" which are built for [Prescott](https://en.wikipedia.org/wiki/NetBurst_(microarchitecture)#Revisions) and should work on CPUs from 2004 and later.
+The Docker images and binaries linked above are built for the [Intel Nehalem architecture](https://en.wikipedia.org/wiki/Nehalem_(microarchitecture)) and require a CPU that supports it (typically something from 2008 or later), except the "Pre-compiled Binaries For Older CPU Architectures" which should be compatible with any 64-bit architecture (but don't yet support the Cactus's pangenome pipeline). 
   
 Please subscribe to the [cactus-announce](https://groups.google.com/d/forum/cactus-announce) low-volume mailing list to receive notice of Cactus release.
 
