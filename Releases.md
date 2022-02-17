@@ -15,6 +15,7 @@ the major release after 1.7.0 is 1.8.0).
 
 ### Before a release
 1. Update `getDockerRelease()` function in `src/cactus/shared/common.py` to return the new release
+1. Update `version` field in `setup.py` to reflect the new version
 1. Maintain `ReleaseNotes.md` in the tree as changes are made, in newest-first order
    - Record any new features and important changes, include those in submodules.
    - Make note of any breaking changes, include those in submodules.
