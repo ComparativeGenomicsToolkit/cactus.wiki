@@ -46,12 +46,16 @@ To cut a new release:
     make binRelease
     ```
 1. [ ] Verify that the Docker image is at [quay.io](https://quay.io/repository/comparative-genomics-toolkit/cactus?tab=tags) with the SHA returned by `git rev-parse vX.Y.Z`.
-1. [ ] Tag Docker image:
+1. [ ] Tag Docker image (this script has never worked, you must tag it manually on quay):
    ```
    ./build-tools/quayTagRelease
    ```
    or tag on the [quay.io page](https://quay.io/repository/comparative-genomics-toolkit/cactus?tab=tags)
-1. [ ] Make a GPU Docker image.  If desired, update the Segalign commit in `build-tools/Segalign.commit` to use a newer version. 
+1. [ ] Make a CPU Docker image. This script will prompt you to push the image, type `y` to accept. It requires having write access to quay and having logged in with something like `docker login --username $QUAY_USERNAME --password $QUAY_PASSWORD quay.io`
+    ```
+    ./build-tools/makeCpuDockerRelease
+    ```
+1. [ ] Make a GPU Docker image.  If desired, update the Segalign commit in `build-tools/Segalign.commit` to use a newer version. As above, you must type `y` at the end to push it.
     ```
     ./build-tools/makeGpuDockerRelease
     ```
