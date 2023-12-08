@@ -68,6 +68,7 @@ To cut a new release:
 1. [ ] Edit the release and mark it as no longer a pre-release, to make it the latest stable release.
 1. [ ] Send an announcement to [cactus-announce@googlegroups.com](mailto:cactus-announce@googlegroups.com),
    pointing to release notes at `https://github.com/ComparativeGenomicsToolkit/cactus/releases/vX.Y.X/`.
+1. [ ] Also post the announcement in the GitHub Discussions Announcements category.
 
 ### Release notes template
 ```
